@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج الميثاق المهني والأخلاقي – مدرسة الظيت ح٢</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1929; --navy2:#112240; --navy3:#1A3460;
+  --gold:#C49428; --goldl:#E8BE50; --goldf:#FBF3DC;
+  --teal:#0A6B5E; --teall:#12A090; --tealll:#C5EDE8;
+  --red:#B83228; --redl:#FAD7D3;
+  --green:#1A7048; --greenl:#C5EDDA;
+  --orange:#C06818; --orangel:#FDEBD0;
+  --cream:#F8F4EC; --white:#FFFFFF;
+  --text:#18283A; --muted:#607890;
+  --sh:rgba(10,25,41,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--navy);font-family:'Noto Naskh Arabic',serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── NAV ── */
+.topbar{
+  background:linear-gradient(90deg,var(--navy2),var(--navy3));
+  border-bottom:2px solid var(--gold);
+  padding:0 16px; height:54px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+}
+.tlogo{font-family:'Amiri',serif;font-size:1rem;color:var(--goldl);display:flex;align-items:center;gap:8px;}
+.tlogo .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+.tnav{display:flex;gap:2px;}
+.tbtn{
+  background:transparent;border:none;color:rgba(190,210,240,.6);
+  font-family:'Noto Naskh Arabic',serif;font-size:.78rem;
+  padding:5px 11px;border-radius:16px;cursor:pointer;transition:all .2s;
+}
+.tbtn:hover,.tbtn.on{background:rgba(196,148,40,.2);color:var(--goldl);}
+.prog-wrap{display:flex;align-items:center;gap:7px;}
+.prog-bar{width:100px;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teall),var(--goldl));border-radius:3px;transition:width .5s;}
+
+/* ── HERO PAGE ── */
+#homePage{min-height:100vh;display:flex;flex-direction:column;}
+.hero{
+  flex:1;background:linear-gradient(155deg,var(--navy) 0%,var(--navy3) 55%,var(--navy) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:50px 20px 40px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% -5%,rgba(196,148,40,.14) 0%,transparent 58%),
+    radial-gradient(ellipse 38% 35% at 88% 88%,rgba(10,107,94,.18) 0%,transparent 50%);
+}
+.uae-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(196,148,40,.12);border:1px solid rgba(196,148,40,.38);
+  color:var(--goldl);font-size:.72rem;letter-spacing:2px;
+  padding:5px 16px;border-radius:20px;margin-bottom:18px;
+  animation:fadeUp .7s ease both .1s;
+}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(1.7rem,3.5vw,2.8rem);color:var(--white);text-shadow:0 0 36px rgba(196,148,40,.2);animation:fadeUp .7s ease both .25s;}
+.hero h2{font-family:'Amiri',serif;font-size:clamp(1.1rem,2vw,1.6rem);color:var(--goldl);margin:6px 0 18px;animation:fadeUp .7s ease both .4s;}
+.hero-desc{max-width:600px;font-size:.95rem;color:rgba(190,210,240,.8);line-height:1.9;margin-bottom:30px;animation:fadeUp .7s ease both .55s;}
+.hero-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:32px;animation:fadeUp .7s ease both .7s;}
+.hcard{
+  background:rgba(255,255,255,.06);border:1px solid rgba(196,148,40,.22);
+  border-radius:14px;padding:14px 20px;text-align:center;min-width:100px;
+}
+.hcard-n{font-family:'Amiri',serif;font-size:1.9rem;color:var(--goldl);}
+.hcard-l{font-size:.72rem;color:var(--muted);margin-top:2px;}
+.start-btn{
+  background:linear-gradient(135deg,var(--gold),#9A7010);color:var(--navy);
+  border:none;padding:13px 44px;border-radius:36px;
+  font-family:'Amiri',serif;font-size:1.15rem;font-weight:700;
+  cursor:pointer;transition:all .2s;box-shadow:0 6px 24px rgba(196,148,40,.33);
+  animation:fadeUp .7s ease both .85s;
+}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(196,148,40,.44);}
+.school-strip{
+  background:rgba(255,255,255,.04);border-top:1px solid rgba(196,148,40,.2);
+  padding:12px 20px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap;
+}
+.ss-item{font-size:.78rem;color:rgba(190,210,240,.6);}
+.ss-item b{color:var(--goldl);}
+
+/* ── PAGE FOOTER ── */
+.page-footer{
+  background:linear-gradient(90deg,var(--navy2),var(--navy3));
+  border-top:2px solid var(--gold);
+  padding:13px 20px;
+}
+.pf-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:960px;margin:0 auto;flex-wrap:wrap;gap:8px;
+}
+.pf-school{
+  font-family:'Amiri',serif;font-size:.98rem;
+  color:var(--goldl);display:flex;align-items:center;gap:7px;
+}
+.pf-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.pf-mid{font-size:.7rem;color:rgba(180,200,230,.45);text-align:center;}
+.pf-principal{font-size:.8rem;color:rgba(190,210,230,.7);display:flex;align-items:center;gap:5px;}
+.pf-principal span{color:var(--goldl);font-weight:600;font-family:'Amiri',serif;}
+
+/* ── MAIN CONTENT ── */
+.page{display:none;min-height:100vh;background:var(--cream);}
+.page.on{display:block;}
+.phero{
+  background:linear-gradient(135deg,var(--navy2),var(--navy3));
+  padding:28px 20px 20px;text-align:center;border-bottom:3px solid var(--gold);
+}
+.phero .badge{display:inline-block;background:rgba(196,148,40,.18);border:1px solid rgba(196,148,40,.38);color:var(--goldl);font-size:.68rem;padding:2px 12px;border-radius:10px;margin-bottom:8px;}
+.phero h2{font-family:'Amiri',serif;font-size:1.7rem;color:var(--white);margin-bottom:4px;}
+.phero p{color:rgba(180,200,230,.7);font-size:.85rem;}
+.pbody{max-width:960px;margin:0 auto;padding:28px 16px 60px;}
+.sec-title{font-family:'Amiri',serif;font-size:1.5rem;color:var(--navy);margin-bottom:4px;}
+.sec-sub{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.nav-foot{display:flex;justify-content:space-between;margin-top:32px;gap:10px;flex-wrap:wrap;}
+.btn-n{background:var(--navy);color:var(--goldl);border:none;padding:10px 26px;border-radius:22px;font-family:'Noto Naskh Arabic',serif;font-size:.88rem;cursor:pointer;transition:all .2s;}
+.btn-n:hover{background:var(--navy3);}
+.btn-g{background:var(--gold);color:var(--navy);border:none;padding:10px 26px;border-radius:22px;font-family:'Noto Naskh Arabic',serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-g:hover{background:var(--goldl);}
+
+/* ── CHARTER GRID ── */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px;margin-top:18px;}
+.cc{
+  background:var(--white);border-radius:14px;overflow:hidden;
+  box-shadow:0 3px 14px var(--sh);cursor:pointer;
+  transition:transform .2s,box-shadow .2s;animation:fadeUp .45s ease both;
+}
+.cc:hover{transform:translateY(-4px);box-shadow:0 10px 28px var(--sh);}
+.cc-head{padding:18px 16px 12px;display:flex;align-items:flex-start;gap:12px;}
+.cc-ico{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.cc-body{padding:0 16px 14px;}
+.cc-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.cc-desc{font-size:.84rem;color:#5A7080;line-height:1.68;}
+.cc-foot{padding:10px 16px;border-top:1px solid #EDE8DC;display:flex;align-items:center;justify-content:space-between;}
+.kpi-tag{font-size:.67rem;padding:2px 9px;border-radius:9px;font-weight:700;}
+.imp-row{display:flex;align-items:center;gap:5px;}
+.imp-lbl{font-size:.67rem;color:var(--muted);}
+.imp-bar{width:60px;height:5px;background:#E8E0D0;border-radius:3px;overflow:hidden;}
+.imp-fill{height:100%;border-radius:3px;}
+
+/* ── MODAL ── */
+.mover{position:fixed;inset:0;background:rgba(10,25,41,.88);z-index:400;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px);}
+.mover.on{display:flex;}
+.modal{background:var(--white);border-radius:18px;max-width:660px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 20px 72px rgba(0,0,0,.42);animation:mIn .28s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.92) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mhead{padding:20px 20px 0;display:flex;align-items:flex-start;gap:12px;}
+.mico{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0;}
+.mtitle{font-family:'Amiri',serif;font-size:1.35rem;color:var(--navy);}
+.msub{font-size:.82rem;color:var(--muted);margin-top:2px;}
+.mclose{margin-right:auto;background:none;border:none;font-size:1.3rem;color:var(--muted);cursor:pointer;padding:3px 7px;border-radius:7px;transition:all .15s;}
+.mclose:hover{background:#F0E8D8;color:var(--navy);}
+.mbody{padding:18px 20px 26px;}
+
+/* Modal tabs */
+.mtabs{display:flex;gap:0;border-radius:26px;overflow:hidden;border:1.5px solid #E0D8C8;margin-bottom:18px;}
+.mtab{flex:1;padding:8px 0;text-align:center;font-family:'Noto Naskh Arabic',serif;font-size:.82rem;cursor:pointer;background:#FAF4EA;color:var(--muted);border:none;transition:all .2s;}
+.mtab.on{background:var(--navy);color:var(--white);font-weight:700;}
+.mtp{display:none;}
+.mtp.on{display:block;}
+
+/* Scenario */
+.sc-box{background:var(--navy);border-radius:12px;padding:18px;margin-bottom:14px;color:var(--white);}
+.sc-box h4{color:var(--goldl);font-family:'Amiri',serif;font-size:1.05rem;margin-bottom:8px;}
+.sc-txt{font-size:.9rem;line-height:1.82;color:rgba(205,220,240,.9);}
+.law-box{background:var(--goldf);border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:.85rem;line-height:1.75;color:var(--navy);}
+.law-box strong{color:var(--orange);}
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.cho{background:#F4EEE4;border:2px solid #E0D8C8;border-radius:10px;padding:10px 12px;font-family:'Noto Naskh Arabic',serif;font-size:.86rem;color:var(--navy);cursor:pointer;text-align:right;transition:all .18s;line-height:1.5;}
+.cho:hover{border-color:var(--gold);background:var(--goldf);}
+.cho.ok{border-color:var(--green);background:var(--greenl);color:var(--green);}
+.cho.no{border-color:var(--red);background:var(--redl);color:var(--red);}
+.fbox{border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.88rem;line-height:1.75;display:none;}
+.fbox.on{display:block;}
+.fbox.ok{background:var(--greenl);border:1px solid var(--green);color:var(--green);}
+.fbox.no{background:var(--redl);border:1px solid var(--red);color:var(--red);}
+
+/* KPI */
+.kcard{background:#F4EEE4;border:1px solid #E0D8C8;border-right:4px solid var(--gold);border-radius:11px;padding:13px 14px;margin-bottom:9px;}
+.kcard-t{font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:3px;}
+.kcard-b{font-size:.83rem;color:#5A7080;line-height:1.68;}
+.kmet{display:inline-block;margin-top:5px;background:var(--navy);color:var(--goldl);font-size:.7rem;padding:2px 9px;border-radius:9px;}
+
+/* Penalty box */
+.pen-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px;}
+.pen-table th{background:var(--navy);color:var(--goldl);padding:8px 10px;text-align:center;}
+.pen-table td{padding:8px 10px;text-align:center;border:1px solid #E0D8C8;}
+.pen-table tr:nth-child(even) td{background:#FAF4EA;}
+.pen-r{background:var(--redl)!important;color:var(--red);font-weight:700;}
+.pen-o{background:var(--orangel)!important;color:var(--orange);font-weight:700;}
+.pen-y{background:#FBF3DC!important;color:#9A7010;font-weight:700;}
+
+/* Case study */
+.csc{background:var(--white);border:1px solid #E0D8C8;border-radius:13px;overflow:hidden;margin-bottom:12px;}
+.csc-h{padding:13px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;}
+.ctag{font-size:.67rem;padding:2px 9px;border-radius:9px;font-weight:700;flex-shrink:0;}
+.ctitle{font-size:.93rem;font-weight:700;color:var(--navy);flex:1;}
+.carr{color:var(--muted);transition:transform .25s;font-size:.8rem;}
+.csc-b{padding:0 14px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.csc-b.on{max-height:500px;padding:0 14px 14px;}
+.carr.on{transform:rotate(180deg);}
+.ctxt{font-size:.86rem;color:#5A7080;line-height:1.78;}
+.cout{margin-top:10px;padding:11px 12px;border-radius:9px;font-size:.84rem;line-height:1.7;}
+.cout.bad{background:var(--redl);border:1px solid var(--red);color:var(--red);}
+.cout.good{background:var(--greenl);border:1px solid var(--green);color:var(--green);}
+
+/* ── VIOLATIONS PAGE ── */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px;}
+.vcard{background:var(--white);border-radius:13px;overflow:hidden;box-shadow:0 3px 12px var(--sh);}
+.vcard-h{padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.vcard-ico{font-size:1.5rem;}
+.vcard-title{font-size:.98rem;font-weight:700;color:var(--navy);}
+.vcard-body{padding:0 14px 14px;}
+.vpen-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EDE8DC;font-size:.82rem;}
+.vpen-row:last-child{border-bottom:none;}
+.vpen-attempt{color:var(--muted);font-size:.75rem;}
+.vpen-badge{font-size:.72rem;padding:2px 8px;border-radius:8px;font-weight:700;}
+
+/* ── QUIZ ── */
+.qcard{background:var(--white);border-radius:13px;padding:20px;box-shadow:0 3px 12px var(--sh);margin-bottom:18px;}
+.qq{font-size:.97rem;font-weight:700;color:var(--navy);margin-bottom:14px;line-height:1.68;}
+.qopts{display:flex;flex-direction:column;gap:7px;}
+.qo{background:#F4EEE4;border:2px solid #E0D8C8;border-radius:9px;padding:10px 13px;font-family:'Noto Naskh Arabic',serif;font-size:.88rem;color:var(--navy);cursor:pointer;text-align:right;transition:all .18s;}
+.qo:hover{border-color:var(--gold);background:var(--goldf);}
+.qo.ok{border-color:var(--green);background:var(--greenl);color:var(--green);pointer-events:none;}
+.qo.no{border-color:var(--red);background:var(--redl);color:var(--red);pointer-events:none;}
+.qo.dis{pointer-events:none;opacity:.55;}
+.qfb{margin-top:10px;padding:11px 13px;border-radius:9px;font-size:.86rem;line-height:1.72;display:none;}
+.qfb.on{display:block;}
+.score-card{background:var(--navy);border-radius:16px;padding:28px;text-align:center;color:var(--white);display:none;}
+.score-n{font-family:'Amiri',serif;font-size:3.2rem;color:var(--goldl);}
+.score-l{color:rgba(195,215,240,.75);margin-top:3px;font-size:.88rem;}
+.restart{margin-top:16px;background:var(--gold);color:var(--navy);border:none;padding:9px 30px;border-radius:22px;font-family:'Amiri',serif;font-size:.98rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.restart:hover{background:var(--goldl);}
+
+/* ── PLEDGE ── */
+.pledge-card{background:var(--white);border-radius:18px;max-width:540px;margin:0 auto;padding:34px 28px;text-align:center;border:2.5px solid var(--gold);box-shadow:0 14px 48px rgba(196,148,40,.2);position:relative;}
+.pledge-card::before{content:'';position:absolute;inset:8px;border:1.2px solid rgba(196,148,40,.18);border-radius:12px;pointer-events:none;}
+.p-emblem{font-size:2.5rem;margin-bottom:10px;}
+.p-lbl{font-size:.68rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.p-title{font-family:'Amiri',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px;}
+.p-div{width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 16px;}
+.p-input{width:100%;border:none;border-bottom:2px solid var(--gold);font-family:'Amiri',serif;font-size:1.35rem;text-align:center;color:var(--navy);padding:6px 0;outline:none;background:transparent;margin-bottom:14px;}
+.p-body{font-size:.87rem;color:#5A7080;line-height:1.8;margin-bottom:18px;}
+.p-check-row{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;text-align:right;}
+.p-check{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--text);}
+.p-check input[type=checkbox]{margin-top:3px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;}
+.p-foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #EDE8DC;padding-top:14px;margin-top:6px;}
+.p-sig{text-align:center;font-size:.78rem;}
+.p-sig .nm{font-weight:700;color:var(--navy);font-family:'Amiri',serif;}
+.p-sig .rl{color:var(--muted);font-size:.68rem;margin-top:1px;}
+.p-print{background:var(--navy);color:var(--goldl);border:none;padding:8px 20px;border-radius:18px;font-family:'Noto Naskh Arabic',serif;font-size:.82rem;cursor:pointer;transition:all .2s;}
+.p-print:hover{background:var(--navy3);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:580px){.cg2{grid-template-columns:1fr}.cg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<nav class="topbar">
+  <div class="tlogo"><div class="dot"></div><span>الميثاق المهني والأخلاقي</span></div>
+  <div class="tnav">
+    <button class="tbtn on"  onclick="nav('home')">🏠</button>
+    <button class="tbtn"     onclick="nav('charter')">📜 الميثاق</button>
+    <button class="tbtn"     onclick="nav('violations')">⚖️ المخالفات</button>
+    <button class="tbtn"     onclick="nav('quiz')">📝 الاختبار</button>
+    <button class="tbtn"     onclick="nav('pledge')">🏅 الإقرار</button>
+  </div>
+  <div class="prog-wrap">
+    <span style="font-size:.68rem;color:var(--muted)">التقدم</span>
+    <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="homePage">
+  <section class="hero">
+    <div class="uae-badge">🇦🇪 وزارة التربية والتعليم – الإمارات العربية المتحدة</div>
+    <h1>الميثاق المهني والأخلاقي</h1>
+    <h2>للعاملين في مؤسسات التعليم العام</h2>
+    <p class="hero-desc">
+      برنامج توعوي تفاعلي شامل يستند إلى الميثاق الرسمي لوزارة التربية والتعليم
+      ونظام مخالفات الدوام المعتمد، مع سيناريوهات واقعية وحالات دراسية موثّقة
+      تُجسّد الأثر الحقيقي للالتزام على جودة التعليم وتحصيل الطالبات.
+    </p>
+    <div class="hero-cards">
+      <div class="hcard"><div class="hcard-n">٨</div><div class="hcard-l">محاور الميثاق</div></div>
+      <div class="hcard"><div class="hcard-n">٦</div><div class="hcard-l">فئات المخالفات</div></div>
+      <div class="hcard"><div class="hcard-n">١٦</div><div class="hcard-l">حالة دراسية</div></div>
+      <div class="hcard"><div class="hcard-n">٢٠</div><div class="hcard-l">سؤال تقييمي</div></div>
+    </div>
+    <button class="start-btn" onclick="nav('charter')">ابدأ البرنامج ←</button>
+  </section>
+  <div class="school-strip">
+    <div class="ss-item">🏫 <b>مدرسة الظيت – حلقة ثانية بنات</b></div>
+    <div class="ss-item">👩‍💼 المديرة: <b>مريم غانم الزعابي</b></div>
+    <div class="ss-item">📌 <b>Al-Dhait School · C2</b></div>
+  </div>
+</div>
+
+<!-- ══ CHARTER PAGE ══ -->
+<div class="page" id="charterPage">
+  <div class="phero">
+    <div class="badge">الميثاق المهني والأخلاقي الرسمي</div>
+    <h2>بنود الميثاق والالتزامات المهنية</h2>
+    <p>مستخرج من الميثاق المهني والأخلاقي للعاملين في مؤسسات التعليم العام – وزارة التربية والتعليم</p>
+  </div>
+  <div class="pbody">
+    <p class="sec-sub">اضغط على أي بند لاستعراض السيناريوهات والمؤشرات والحالات الدراسية</p>
+    <div class="cg" id="charterGrid"></div>
+    <div class="nav-foot">
+      <button class="btn-n" onclick="nav('home')">← الرئيسية</button>
+      <button class="btn-g" onclick="nav('violations')">المخالفات وعقوباتها ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VIOLATIONS PAGE ══ -->
+<div class="page" id="violationsPage">
+  <div class="phero">
+    <div class="badge">نظام مخالفات الدوام الرسمي</div>
+    <h2>المخالفات المتعلقة بالدوام والجزاءات</h2>
+    <p>وفق اللائحة المعتمدة من وزارة التربية والتعليم – تدرّج الجزاء خلال السنة</p>
+  </div>
+  <div class="pbody">
+    <p class="sec-sub">جميع الجزاءات رسمية ومعتمدة وفق اللائحة الصادرة من الوزارة</p>
+    <div class="vgrid" id="violationsGrid"></div>
+    <div style="margin-top:24px;background:var(--white);border-radius:13px;padding:18px;box-shadow:0 3px 12px var(--sh);">
+      <div class="sec-title" style="font-size:1.15rem;">📊 جدول تدرّج الجزاء الشامل</div>
+      <div style="overflow-x:auto;margin-top:12px;">
+        <table class="pen-table">
+          <thead><tr><th>نوع المخالفة</th><th>المرة الأولى</th><th>المرة الثانية</th><th>المرة الثالثة</th></tr></thead>
+          <tbody>
+            <tr><td>التأخير عن العمل (لا يجاوز ساعتين)</td><td class="pen-y">لفت نظر خطي</td><td class="pen-o">إنذار خطي</td><td class="pen-r">خصم يوم راتب</td></tr>
+            <tr><td>الانقطاع بدون إذن (٣ أيام فأقل)</td><td class="pen-o">خصم يوم + أيام انقطاع</td><td class="pen-r">خصم يومين + أيام انقطاع</td><td class="pen-r">خصم ٣ أيام + أيام انقطاع</td></tr>
+            <tr><td>الانقطاع (أكثر من ٣ وأقل من ١٠ أيام)</td><td class="pen-r">خصم ٣ أيام + أيام انقطاع</td><td class="pen-r">خصم ٤ أيام + أيام انقطاع</td><td class="pen-r">خصم ٥ أيام + أيام انقطاع</td></tr>
+            <tr><td>عدم التوقيع الإلكتروني بدون عذر</td><td class="pen-r">خصم يوم راتب</td><td class="pen-r">خصم يومين راتب</td><td class="pen-r">خصم ٣ أيام راتب</td></tr>
+            <tr><td>التلاعب في إثبات الحضور</td><td class="pen-r">خصم ٥ أيام راتب</td><td colspan="2" class="pen-r">إحالة لإدارة رأس المال البشري</td></tr>
+            <tr><td>مغادرة مكان العمل بدون إذن</td><td class="pen-y">لفت نظر خطي</td><td class="pen-o">إنذار خطي</td><td class="pen-r">خصم يوم راتب</td></tr>
+            <tr><td>التواجد في غير مكان العمل بدون مبرر</td><td class="pen-y">لفت نظر خطي</td><td class="pen-o">إنذار خطي</td><td class="pen-r">خصم يوم راتب</td></tr>
+            <tr><td>النوم أثناء العمل</td><td class="pen-r">خصم يومين راتب</td><td colspan="2" class="pen-r">إحالة لإدارة رأس المال البشري</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="nav-foot">
+      <button class="btn-n" onclick="nav('charter')">← الميثاق</button>
+      <button class="btn-g" onclick="nav('quiz')">الاختبار ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ PAGE ══ -->
+<div class="page" id="quizPage">
+  <div class="phero">
+    <div class="badge">تقييم ذاتي تفاعلي</div>
+    <h2>اختبر فهمك للميثاق المهني والأخلاقي</h2>
+    <p>٢٠ سؤالاً من واقع البيئة المدرسية في مدرسة الظيت – ح٢</p>
+  </div>
+  <div class="pbody">
+    <div id="quizWrap"></div>
+    <div class="score-card" id="scoreCard">
+      <div class="score-n" id="sNum"></div>
+      <div class="score-l">من أصل ٢٠ إجابة صحيحة</div>
+      <div style="margin-top:10px;color:rgba(195,215,240,.75);font-size:.88rem" id="sFb"></div>
+      <button class="restart" onclick="buildQuiz()">🔄 إعادة الاختبار</button>
+    </div>
+    <div class="nav-foot">
+      <button class="btn-n" onclick="nav('violations')">← المخالفات</button>
+      <button class="btn-g" onclick="nav('pledge')">الإقرار ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PLEDGE PAGE ══ -->
+<div class="page" id="pledgePage">
+  <div class="phero">
+    <div class="badge">إقرار رسمي</div>
+    <h2>إقرار الاطلاع على الميثاق</h2>
+    <p>وفق النموذج الرسمي الوارد في الميثاق المهني والأخلاقي</p>
+  </div>
+  <div class="pbody">
+    <div class="pledge-card">
+      <div class="p-emblem">🏅</div>
+      <div class="p-lbl">إقرار رسمي</div>
+      <div class="p-title">الميثاق المهني والأخلاقي للعاملين في مؤسسات التعليم العام</div>
+      <div class="p-div"></div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">الاسم الثلاثي للموظفة</div>
+      <input class="p-input" id="pName" placeholder="أدخلي اسمك الثلاثي..." />
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">الوظيفة</div>
+      <input class="p-input" id="pJob" placeholder="المسمى الوظيفي..." style="font-size:1rem;margin-bottom:16px"/>
+      <div class="p-body">
+        أقر أنا الموظفة المذكورة أعلاه بأنني قد اطلعت على الميثاق المهني والأخلاقي للعاملين في مؤسسات التعليم العام،
+        وفهمت محتواه وأتعهد بالالتزام بالأحكام الواردة به، وقد استلمت نسخة منه.
+      </div>
+      <div class="p-check-row">
+        <label class="p-check"><input type="checkbox" id="c1"><span>اطلعت على جميع بنود الميثاق المهني والأخلاقي</span></label>
+        <label class="p-check"><input type="checkbox" id="c2"><span>اطلعت على نظام مخالفات الدوام وتدرّج الجزاء</span></label>
+        <label class="p-check"><input type="checkbox" id="c3"><span>أتعهد بالالتزام بأحكام الميثاق في جميع ممارساتي المهنية</span></label>
+        <label class="p-check"><input type="checkbox" id="c4"><span>أدرك أن المخالفة تستوجب تطبيق الجزاءات الواردة في اللائحة</span></label>
+      </div>
+      <div class="p-div"></div>
+      <div class="p-foot">
+        <div class="p-sig">
+          <div style="width:75px;height:1.5px;background:var(--navy);margin-bottom:3px"></div>
+          <div class="nm">مريم غانم الزعابي</div>
+          <div class="rl">مديرة مدرسة الظيت – ح٢</div>
+        </div>
+        <div class="p-sig">
+          <div id="pDate" style="font-size:.78rem;color:var(--muted)"></div>
+          <div style="font-size:.67rem;color:var(--muted);margin-top:2px">Al-Dhait · C2</div>
+        </div>
+        <button class="p-print" onclick="printPledge()">🖨️ طباعة</button>
+      </div>
+    </div>
+    <div class="nav-foot" style="justify-content:center">
+      <button class="btn-n" onclick="nav('quiz')">← الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div class="mover" id="mover" onclick="closeMod(event)">
+  <div class="modal" id="modal">
+    <div class="mhead">
+      <div class="mico" id="mIco"></div>
+      <div><div class="mtitle" id="mTit"></div><div class="msub" id="mSub"></div></div>
+      <button class="mclose" onclick="closeMod()">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="mtabs">
+        <button class="mtab on" onclick="mTab('sc')">🎬 السيناريو</button>
+        <button class="mtab"    onclick="mTab('kpi')">📊 KPI</button>
+        <button class="mtab"    onclick="mTab('cs')">📁 حالات دراسية</button>
+      </div>
+      <div class="mtp on" id="mtp-sc"></div>
+      <div class="mtp"    id="mtp-kpi"></div>
+      <div class="mtp"    id="mtp-cs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════ DATA ══════════════════════════ */
+const CHARTERS = [
+  {
+    id:'attend', ico:'⏰', col:'#0A1929', bg:'#D5E8F8',
+    title:'الالتزام بالدوام والحضور', kpi:'معدل حضور ≥ 98%', imp:96,
+    desc:'الأمانة في الالتزام بالحضور والانضباط وضمان حصول الطالبات على القسط التعليمي الكافي وفق المناهج المقررة.',
+    scenarios:[{
+      title:'سيناريو: تأخر معلمة الرياضيات المتكرر',
+      txt:'معلمة الرياضيات في الصف السابع تتأخر عن حصتها الأولى ١٠-١٥ دقيقة ثلاث مرات أسبوعياً. الطالبات يجلسن دون توجيه، وتضيع في المتوسط ٤٥ دقيقة تعليمية أسبوعياً.',
+      law:'📋 وفق الميثاق: "الأمانة في الالتزام بالحضور والانضباط وضمان حصول الطلبة على القسط التعليمي الكافي وفقاً للمناهج الدراسية المقررة."',
+      q:'ما الإجراء الصحيح للمعلمة عند توقع التأخر؟',
+      cho:['إبلاغ الإدارة مسبقاً وترتيب بديل','الاعتذار للطالبات فور الوصول','تعويض الوقت في نهاية الحصة','لا يوجد إجراء إذا كان التأخر بسيطاً'],
+      correct:0, fb:'✅ الإبلاغ المسبق هو الإجراء المهني الصحيح. يُمكّن الإدارة من الترتيب البديل وحماية وقت الطالبات التعليمي.'
+    },{
+      title:'سيناريو: الغياب دون إذن قانوني',
+      txt:'موظفة إدارية غابت يومين متتاليين دون تقديم إذن قانوني. المهام تراكمت، وطالبة احتاجت وثيقة رسمية لم تجد من يُسلّمها.',
+      law:'📋 وفق نظام المخالفات: الانقطاع عن العمل بدون إذن قانوني ٣ أيام فأقل = خصم يوم من الراتب + أيام الانقطاع في المرة الأولى.',
+      q:'ما الجزاء القانوني للغياب يومين بدون إذن (المرة الأولى)؟',
+      cho:['لفت نظر خطي فقط','خصم يوم راتب + يومي الانقطاع','خصم يومين راتب فقط','إنذار خطي'],
+      correct:1, fb:'✅ وفق اللائحة الرسمية: خصم يوم من الراتب الإجمالي + أيام الانقطاع. هذا الجزاء يتصاعد في المرة الثانية والثالثة.'
+    }],
+    kpis:[
+      {t:'معدل الحضور اليومي', b:'نسبة أيام الحضور الفعلي من إجمالي أيام العمل الرسمية خلال الفصل الدراسي.', m:'المستهدف: ≥ 98%'},
+      {t:'الالتزام بتوقيت الحصص', b:'نسبة الحصص التي تبدأ في موعدها المحدد. كل ١٠ دقائق ضائعة أسبوعياً = ٦ ساعات تعليمية مفقودة في الفصل.', m:'المستهدف: 100%'},
+      {t:'أثر الغياب على بوابة التعلم الذكي', b:'تأخر رفع المواد على بوابة التعلم الذكي ومنصة ألف يُعيق متابعة الطالبات للدروس ذاتياً ويُضعف التعلم المستمر.', m:'مؤشر الأثر: عالٍ جداً'},
+    ],
+    cases:[
+      {tag:'حالة سلبية', tagC:['#B83228','#FAD7D3'], t:'أثر التأخر المتكرر على تحصيل الطالبات', txt:'فصل دراسي فقد ما يعادل ١٨ ساعة تعليمية في مادة الرياضيات بسبب تأخر المعلمة المتكرر. النتيجة: انخفاض معدل الدرجات ١٤٪ في الاختبار الشهري مقارنةً بالفصول الموازية، وشكاوى من أولياء الأمور.', out:'نتيجة: تدني التحصيل + اضطراب المنهج + شكاوى أهلية + إشكاليات في بوابة التعلم الذكي.', ot:'bad'},
+      {tag:'حالة إيجابية', tagC:['#1A7048','#C5EDDA'], t:'نموذج الانضباط في مدرسة الظيت – ح٢', txt:'حين حافظت جميع معلمات الحلقة الثانية على حضور قبل ٥ دقائق من الدوام وتحديث منصة ألف أسبوعياً، ارتفعت نسبة إنجاز الطالبات لمهام المنصة من 68٪ إلى 93٪، وتحسّنت درجات التقييم التكويني بمعدل 17٪.', out:'نتيجة: استقرار تعليمي + ارتفاع تحصيل + رضا أهلي + توظيف أمثل لبوابة التعلم الذكي.', ot:'good'},
+    ]
+  },
+  {
+    id:'ethics', ico:'🤝', col:'#1A3460', bg:'#D5E2F8',
+    title:'الأمانة والنزاهة في العمل', kpi:'صفر بلاغات فساد', imp:94,
+    desc:'الأمانة في العمل داخل الفصول وخارجها، ونقل الخبرات والمعارف بطريقة واضحة وكاملة، والإفصاح عن أي تضارب في المصالح ورفض كافة أشكال الفساد الوظيفي والأكاديمي.',
+    scenarios:[{
+      title:'سيناريو: تسريب أسئلة الاختبار',
+      txt:'معلمة أُبلغت أن طالبة حصلت مسبقاً على أسئلة اختبار نهاية الفصل من مصدر داخلي. التحقيق أثبت تواطؤ موظف.',
+      law:'📋 وفق الميثاق: "الحفاظ على سرية أسئلة الاختبارات ومنع محاولات الغش لتعزيز مبدأ النزاهة والأمانة والمسؤولية لدى الطلبة."',
+      q:'ما الإجراء الفوري عند الاشتباه بتسريب الأسئلة؟',
+      cho:['انتظار نتائج الاختبار للتحقق','إبلاغ الإدارة فوراً عبر القنوات الرسمية','مناقشة الأمر بشكل غير رسمي مع الزملاء','إعادة الاختبار دون إخطار أحد'],
+      correct:1, fb:'✅ الميثاق يُلزم بالإبلاغ الفوري عبر القنوات الرسمية. الصمت عن الفساد الأكاديمي هو مشاركة ضمنية فيه وقد يُعرّض الرخصة المهنية للخطر.'
+    }],
+    kpis:[
+      {t:'معدل شكاوى الفساد الأكاديمي', b:'عدد البلاغات المتعلقة بتسريب أسئلة أو غش أو تضارب مصالح خلال العام الدراسي.', m:'المستهدف: صفر بلاغات'},
+      {t:'الإفصاح عن تضارب المصالح', b:'الإفصاح عن وجود أقارب حتى الدرجة الرابعة من الطلبة في المدرسة وعدم المشاركة في أي قرار يؤثر عليهم.', m:'التزام: 100%'},
+    ],
+    cases:[
+      {tag:'حالة سلبية', tagC:['#B83228','#FAD7D3'], t:'أثر تضارب المصالح على عدالة التقييم', txt:'معلمة قيّمت ابنة زميلتها دون إفصاح وأعطتها درجات أعلى مما تستحق. الأمر انكشف عند مقارنة النتائج، مما أدى لإعادة التقييم وفتح تحقيق رسمي.', out:'نتيجة: بلاغ رسمي + تحقيق + تأثير على الرخصة المهنية + فقدان ثقة الطالبات وأولياء الأمور.', ot:'bad'},
+    ]
+  },
+  {
+    id:'students', ico:'👩‍🎓', col:'#0A6B5E', bg:'#C5EDE8',
+    title:'الالتزامات تجاه الطالبات', kpi:'تحصيل ≥ 85% إتقان', imp:98,
+    desc:'تحقيق تكافؤ الفرص والمساواة في معاملة جميع الطالبات، وتهيئة البيئة الآمنة، وتحفيزهن للحرص على مقدرات الوطن، وغرس القيم الإيجابية وتحصينهن من الأفكار المتطرفة.',
+    scenarios:[{
+      title:'سيناريو: تمييز في التعامل مع الطالبات',
+      txt:'معلمة تُلاحظ ميلها لتشجيع الطالبات المتفوقات أكاديمياً وإهمال الطالبات ذوات الاحتياجات التعليمية الخاصة، مما يُحدث شعوراً بعدم الانتماء لدى بعض الطالبات.',
+      law:'📋 وفق الميثاق: "تحقيق تكافؤ الفرص والمساواة في معاملة جميع الطلبة على اختلاف مستوياتهم التعليمية والاقتصادية والثقافية واللغوية والدينية مع عدم التمييز بينهم."',
+      q:'ما المبدأ الذي ينتهكه هذا التصرف؟',
+      cho:['لا شيء، المعلمة تكافئ التميز الأكاديمي','العدالة والمساواة في المعاملة وعدم التمييز','الأمانة في أداء الواجب الوظيفي','الالتزام بالمظهر العام'],
+      correct:1, fb:'✅ الميثاق يُلزم بمعاملة جميع الطالبات بمساواة كاملة بصرف النظر عن مستوياتهن. التمييز يُضعف الانتماء ويُعيق التحصيل.'
+    }],
+    kpis:[
+      {t:'نسبة إتقان الطالبات', b:'نسبة الطالبات اللواتي يحققن مستوى الإتقان المطلوب في التقييمات التكوينية والختامية على منصة ألف وبوابة التعلم الذكي.', m:'المستهدف: ≥ 85%'},
+      {t:'نسبة إكمال مهام منصة ألف', b:'نسبة الطالبات المُنجزات للمهام التفاعلية المُعيَّنة على منصة ألف أسبوعياً.', m:'المستهدف: ≥ 90%'},
+    ],
+    cases:[
+      {tag:'حالة إيجابية', tagC:['#1A7048','#C5EDDA'], t:'أثر المساواة على انخراط الطالبات في منصة ألف', txt:'حين اعتمدت معلمة نظاماً عادلاً في توزيع المهام على منصة ألف يُراعي مستويات الطالبات المختلفة، ارتفعت نسبة الإكمال من 72٪ إلى 96٪، واختفت شكاوى "الصعوبة المفرطة" التي كانت تُحبط ضعيفات الأداء.', out:'نتيجة: انخراط شامل + رفع الكفاءة + تقليص فجوة التحصيل + رضا أهلي مرتفع.', ot:'good'},
+    ]
+  },
+  {
+    id:'parents', ico:'👨‍👩‍👧', col:'#6B3A0A', bg:'#FDEBD0',
+    title:'التعامل مع أولياء الأمور والمجتمع', kpi:'رضا أهلي ≥ 90%', imp:88,
+    desc:'التحلي بالسلوك الأخلاقي الرفيع، واحترام وبناء الثقة مع جميع أولياء الأمور، وإيصال صورة دقيقة وصادقة عن مدى تطور الطالبات، وإشراك ولي الأمر في اتخاذ القرارات.',
+    scenarios:[{
+      title:'سيناريو: رد غير مهني على شكوى ولي أمر',
+      txt:'ولي أمر اتصل مستفسراً عن سبب انخفاض درجة ابنته في اختبار على بوابة التعلم الذكي. المعلمة ردّت بأسلوب دفاعي وأغلقت المكالمة. في اليوم التالي وصل بلاغ رسمي لمديرة المدرسة.',
+      law:'📋 وفق الميثاق: "التحلي بالسلوك الأخلاقي الرفيع والإيجابي عند التعامل مع جميع أولياء الأمور والمجتمع." و"إيصال صورة دقيقة وصادقة عن مدى تطور الطلبة لأولياء أمورهم."',
+      q:'ما الأسلوب المهني الصحيح لمعالجة هذا الموقف؟',
+      cho:['الرد الهادئ المهني وتحديد موعد لقاء لمناقشة النتائج','إحالة ولي الأمر للإدارة فوراً دون توضيح','انتظار البلاغ الرسمي ثم الرد','رفض الاتصال وإرسال رسالة كتابية'],
+      correct:0, fb:'✅ الميثاق يُلزم بأسلوب أخلاقي رفيع في التعامل مع أولياء الأمور. الهدوء والمهنية يحميان المعلمة ويحفظان ثقة المجتمع بالمدرسة.'
+    }],
+    kpis:[
+      {t:'معدل رضا أولياء الأمور', b:'نتائج استبيان رضا أولياء الأمور عن جودة التواصل مع الكادر المدرسي دوريًا.', m:'المستهدف: ≥ 90%'},
+      {t:'معدل شكاوى التواصل', b:'عدد الشكاوى الرسمية المتعلقة بأسلوب التعامل مع أولياء الأمور خلال الفصل الدراسي.', m:'المستهدف: صفر شكاوى'},
+    ],
+    cases:[
+      {tag:'حالة سلبية', tagC:['#B83228','#FAD7D3'], t:'أثر ضعف التواصل على الصورة المؤسسية', txt:'سلسلة من الردود غير المهنية على استفسارات أولياء الأمور عبر الواتساب الرسمي للمدرسة أدت إلى انخفاض معدل رضاهم بنسبة 22٪ في الاستبيان الفصلي، وتحوّل بعضهم لتقديم شكاوى لمكتب العمليات المدرسية.', out:'نتيجة: تدهور الصورة المؤسسية + تدخل خارجي + أعباء إدارية إضافية على مديرة المدرسة.', ot:'bad'},
+    ]
+  },
+  {
+    id:'digital', ico:'💻', col:'#0A4E78', bg:'#CFE8F5',
+    title:'الكفاءة الرقمية وبوابة التعلم الذكي ومنصة ألف', kpi:'تحديث أسبوعي ١٠٠٪', imp:91,
+    desc:'توظيف المنصات الرقمية المعتمدة (بوابة التعلم الذكي ومنصة ألف) بانتظام وكفاءة لضمان استمرارية التعلم ومتابعة الطالبات وأولياء الأمور.',
+    scenarios:[{
+      title:'سيناريو: إهمال تحديث منصة ألف',
+      txt:'معلمة لم تُحدّث مهام الطالبات على منصة ألف لأسبوعين متتاليين ولم ترفع نتائج التقييم التكويني على بوابة التعلم الذكي. الطالبات لا يعرفن مستواهن، وأولياء الأمور يتصلون باستفسارات يومية.',
+      law:'📋 وفق الميثاق: "استخدام وسائل التواصل الاجتماعي المعتمدة وأنظمة الحاسوب في المؤسسة التعليمية استخداماً لا يؤثر سلباً على المدرسة، وفقاً لسياسات وإجراءات الوزارة."',
+      q:'ما الأثر المباشر لإهمال تحديث بوابة التعلم الذكي؟',
+      cho:['لا أثر مادام التدريس الصفي جيداً','يُعيق متابعة الطالبات ذاتياً وينتهك السياسة الرقمية للوزارة','يؤثر فقط على رضا أولياء الأمور','مشكلة إدارية بسيطة يمكن تجاوزها'],
+      correct:1, fb:'✅ توظيف المنصات الرقمية المعتمدة التزام مهني وليس اختياراً. إهمالها يُعيق التعلم الذاتي ويُضعف المساءلة الأكاديمية ويُخالف سياسة الوزارة.'
+    }],
+    kpis:[
+      {t:'نسبة تحديث منصة ألف أسبوعياً', b:'نسبة المعلمات اللواتي يُحدّثن مهام الطالبات ونتائج التقييم على منصة ألف أسبوعياً على الأقل.', m:'المستهدف: 100%'},
+      {t:'نسبة رفع نتائج التقييم على بوابة التعلم الذكي', b:'نسبة نتائج التقييم التكويني والختامي المرفوعة على بوابة التعلم الذكي ضمن المدة المحددة.', m:'المستهدف: ≥ 98%'},
+      {t:'معدل إكمال مهام منصة ألف', b:'نسبة إكمال الطالبات للمهام التفاعلية المُعيَّنة على منصة ألف — مؤشر مباشر على انخراطهن وانتظام المعلمة.', m:'المستهدف: ≥ 90%'},
+    ],
+    cases:[
+      {tag:'حالة إيجابية', tagC:['#1A7048','#C5EDDA'], t:'أثر الانتظام في توظيف المنصتين على تحصيل الطالبات', txt:'معلمة التزمت بتحديث منصة ألف أسبوعياً ورفع النتائج على بوابة التعلم الذكي فور الانتهاء من التقييم. فصلها سجّل ارتفاع معدل إكمال المهام من 65٪ إلى 95٪، وارتفعت درجات الاختبار الشهري بمعدل 18٪.', out:'نتيجة: انخراط رقمي عالٍ + متابعة أهلية أفضل + تحصيل أكاديمي محسّن + توافق مع سياسة الوزارة.', ot:'good'},
+    ]
+  },
+  {
+    id:'social', ico:'📱', col:'#4A1A6B', bg:'#E8D5F8',
+    title:'التحفظ المهني ووسائل التواصل', kpi:'صفر انتهاكات رقمية', imp:85,
+    desc:'الالتزام بأخلاقيات المواطنة الرقمية، وعدم نشر أي صور أو معلومات سرية، وتجنب الشائعات والأخبار السلبية عبر وسائل التواصل الاجتماعي.',
+    scenarios:[{
+      title:'سيناريو: نشر صورة طالبة على وسائل التواصل',
+      txt:'معلمة نشرت صورة لطالبة متميزة على حسابها الشخصي تهنّئها بحصولها على جائزة، دون الحصول على موافقة ولي الأمر.',
+      law:'📋 وفق الميثاق: "يُمنع نشر أي صورة للمؤسسة التعليمية وأعضاء هيئة التدريس أو الطلاب وأولياء الأمور دون موافقة مسبقة من جميع الأطراف ذات الصلة."',
+      q:'ما الإجراء الصحيح قبل نشر أي صورة تخص الطالبات؟',
+      cho:['النشر جائز إذا كان بقصد التشجيع','الحصول على موافقة مسبقة خطية من ولي الأمر','يكفي الإبلاغ بعد النشر','النشر على حساب المدرسة الرسمي دون إذن مقبول'],
+      correct:1, fb:'✅ الميثاق صريح: لا يُسمح بنشر أي صورة لطالبة أو ولي أمر دون موافقة خطية مسبقة. المخالفة قد تستوجب إجراءات قانونية وتأثيراً على الرخصة المهنية.'
+    }],
+    kpis:[
+      {t:'معدل انتهاكات المواطنة الرقمية', b:'عدد الحوادث المتعلقة بانتهاك سياسة وسائل التواصل الاجتماعي وخصوصية الطالبات خلال الفصل.', m:'المستهدف: صفر حوادث'},
+    ],
+    cases:[
+      {tag:'حالة سلبية', tagC:['#B83228','#FAD7D3'], t:'تداعيات نشر معلومات سرية على التواصل الاجتماعي', txt:'موظفة نشرت تفاصيل خلاف بين زميلتين في مجموعة واتساب خارجية. الأمر وصل للإدارة وأثّر على المناخ المدرسي وفُتح تحقيق رسمي انتهى بإنذار خطي.', out:'نتيجة: إنذار خطي + تدهور العلاقات المهنية + مناخ عمل متوتر يُؤثر على الطالبات.', ot:'bad'},
+    ]
+  },
+  {
+    id:'dev', ico:'📈', col:'#1A4A28', bg:'#C5EDD8',
+    title:'التطوير المهني المستمر', kpi:'٢٤ ساعة تدريب/سنة', imp:82,
+    desc:'المشاركة الفاعلة في برامج التطوير المهني، والالتزام بالتطوير المستمر لتوظيف أحدث الأساليب التعليمية في بوابة التعلم الذكي ومنصة ألف.',
+    scenarios:[{
+      title:'سيناريو: رفض حضور ورشة منصة ألف',
+      txt:'أُعلن عن ورشة تدريبية لتطوير توظيف منصة ألف في التقييم التكويني. معلمة رفضت الحضور قائلةً: "أعرف المنصة كافياً." بعد الفصل، سجّل فصلها أقل نسبة إكمال للمهام على المستوى المدرسي.',
+      law:'📋 وفق الميثاق: "الأمانة في تقديم المؤهلات التعليمية والخبرات السابقة المتطلبة لأداء الوظيفة التعليمية والالتزام بالتطوير المستمر."',
+      q:'ما الالتزام المهني المتعلق بالتطوير؟',
+      cho:['التطوير اختياري طالما النتائج مقبولة','الالتزام بالتطوير المستمر هو بند صريح في الميثاق ويشمل المنصات الرقمية','يكفي التطوير في السنوات الأولى فقط','ورش المنصات الرقمية ليست جزءاً من الميثاق'],
+      correct:1, fb:'✅ الميثاق يُلزم بالتطوير المستمر بشكل صريح. توظيف المنصات الرقمية المعتمدة (بوابة التعلم الذكي وألف) يتطلب تحديثاً دورياً للمهارات.'
+    }],
+    kpis:[
+      {t:'ساعات التطوير المهني السنوي', b:'إجمالي ساعات الدورات والورش التي يُكملها كل عضو من الكادر خلال العام الدراسي.', m:'المستهدف: ≥ ٢٤ ساعة/سنة'},
+      {t:'تطبيق مكتسبات التدريب', b:'نسبة الكادر الذي يُوثّق تطبيق ما تعلّمه (خاصة في منصة ألف وبوابة التعلم الذكي) خلال ٤ أسابيع.', m:'المستهدف: ≥ 75%'},
+    ],
+    cases:[
+      {tag:'حالة إيجابية', tagC:['#1A7048','#C5EDDA'], t:'أثر التطوير الرقمي على نتائج بوابة التعلم الذكي', txt:'مجموعة معلمات أكملن ورشة "التقييم التكيّفي على منصة ألف" طوّرن أساليب التقييم الرقمي، فسجّل فصولهن ارتفاعاً في نسبة الإتقان بمعدل 23٪ وانخفاضاً في معدل مهام "غير المكتملة" على المنصة.', out:'نتيجة: تحسّن مخرجات التعلم الرقمي + رفع كفاءة المنصتين + ارتفاع محسوس في التحصيل.', ot:'good'},
+    ]
+  },
+  {
+    id:'appearance', ico:'👔', col:'#3A1A0A', bg:'#F5E0CC',
+    title:'المظهر والسلوك العام والعادات الإماراتية', kpi:'التزام ١٠٠٪ بالزي الرسمي', imp:80,
+    desc:'الالتزام بالملابس النظيفة اللائقة المحتشمة التي تعكس تقاليد دولة الإمارات، والالتزام بالسلوك الأخلاقي، واحترام العادات والتقاليد الإماراتية في المدرسة.',
+    scenarios:[{
+      title:'سيناريو: مناقشة مواضيع غير لائقة مع الطالبات',
+      txt:'معلمة بدأت في الانجراف لمناقشة مواضيع سياسية جدلية مع الطالبات خلال الحصة، مستشهدةً بأحداث إخبارية دولية لا علاقة لها بالمنهج.',
+      law:'📋 وفق الميثاق: "الحرص على إبقاء المناقشات تركز على مجال المادة والمواضيع التي يتم تدريسها فقط." و"التطرق إلى المواضيع ذات الصلة بسياسات الدولة الداخلية أو الخارجية مما قد يثير الفتنة أو تكدير الأمن العام = محظور."',
+      q:'ما الموقف الصحيح تجاه المواضيع السياسية في الفصل؟',
+      cho:['مناقشتها إذا أبدت الطالبات اهتماماً','إبقاء النقاشات ضمن نطاق المادة الدراسية المعتمدة فقط','مناقشتها بشكل محايد','يُباح للمعلم ذات الخبرة الانفتاح على أي موضوع'],
+      correct:1, fb:'✅ الميثاق صريح في هذا الشأن: المناقشات تقتصر على نطاق المادة. مخالفة هذا المبدأ تُعرّض الأمن المجتمعي للخطر وقد تستوجب عواقب قانونية جسيمة.'
+    }],
+    kpis:[
+      {t:'الالتزام بالزي الرسمي', b:'نسبة الكادر الملتزم بمعايير الزي الرسمي وفق سياسة قواعد الزي الصادرة عن الوزارة.', m:'المستهدف: 100%'},
+      {t:'الانتهاكات المتعلقة بالسلوك العام', b:'عدد الإنذارات والبلاغات المتعلقة بالمظهر أو السلوك العام المخالف لبنود الميثاق.', m:'المستهدف: صفر انتهاكات'},
+    ],
+    cases:[
+      {tag:'حالة إيجابية', tagC:['#1A7048','#C5EDDA'], t:'أثر القدوة في المظهر والسلوك على الطالبات', txt:'مدرسة تبنّت برنامج "السفيرة المهنية" كرّمت فيه المعلمات النماذج في الالتزام بالمظهر والسلوك المهني. الطالبات سجّلن تحسّناً في الالتزام بقواعد السلوك الصفي بنسبة 31٪، وانخفضت حوادث الانضباط.', out:'نتيجة: مناخ مدرسي إيجابي + قدوة حسنة + انخفاض حوادث الانضباط + تعزيز الهوية الإماراتية.', ot:'good'},
+    ]
+  }
+];
+
+const VIOLATIONS = [
+  {ico:'⏰', t:'التأخير عن العمل (لا يتجاوز ساعتين)', rows:[['المرة الأولى','لفت نظر خطي','y'],['المرة الثانية','إنذار خطي','o'],['المرة الثالثة','خصم يوم من الراتب الإجمالي','r']]},
+  {ico:'🚫', t:'الانقطاع بدون إذن (٣ أيام فأقل)', rows:[['المرة الأولى','خصم يوم + أيام الانقطاع','o'],['المرة الثانية','خصم يومين + أيام الانقطاع','r'],['المرة الثالثة','خصم ٣ أيام + أيام الانقطاع','r']]},
+  {ico:'📅', t:'الانقطاع (أكثر من ٣ وأقل من ١٠ أيام)', rows:[['المرة الأولى','خصم ٣ أيام + أيام الانقطاع','r'],['المرة الثانية','خصم ٤ أيام + أيام الانقطاع','r'],['المرة الثالثة','خصم ٥ أيام + أيام الانقطاع','r']]},
+  {ico:'🖥️', t:'عدم التوقيع الإلكتروني بدون عذر', rows:[['المرة الأولى','خصم يوم من الراتب','r'],['المرة الثانية','خصم يومين من الراتب','r'],['المرة الثالثة','خصم ٣ أيام من الراتب','r']]},
+  {ico:'⚠️', t:'التلاعب في إثبات الحضور', rows:[['المرة الأولى','خصم ٥ أيام من الراتب','r'],['المرة الثانية','إحالة لإدارة رأس المال البشري','r'],['المرة الثالثة','إحالة لإدارة رأس المال البشري','r']]},
+  {ico:'🚪', t:'مغادرة مكان العمل بدون إذن', rows:[['المرة الأولى','لفت نظر خطي','y'],['المرة الثانية','إنذار خطي','o'],['المرة الثالثة','خصم يوم من الراتب','r']]},
+];
+
+const QUIZ = [
+  {q:'وفق الميثاق المهني، ما المقصود بـ"الأمانة في الالتزام بالحضور"؟', o:['الحضور عند وجود اختبارات فقط','ضمان حصول الطالبات على القسط التعليمي الكافي وفق المناهج المقررة','الحضور في موعد الدوام دون التزام بجودة التدريس','تسجيل الحضور والانصراف إلكترونياً فقط'], c:1, f:'✅ الميثاق يربط الحضور بالمسؤولية التعليمية الكاملة: ضمان القسط الكافي وفق المناهج، وليس الحضور الجسدي فحسب.'},
+  {q:'ما الجزاء القانوني للتأخر عن العمل للمرة الثالثة؟', o:['لفت نظر خطي','إنذار خطي','خصم يوم من الراتب الإجمالي','خصم يومين من الراتب'], c:2, f:'✅ وفق جدول تدرّج الجزاء: المرة الأولى = لفت نظر، الثانية = إنذار، الثالثة = خصم يوم من الراتب الإجمالي.'},
+  {q:'ما الجزاء القانوني للتلاعب في إثبات الحضور في المرة الأولى؟', o:['لفت نظر خطي','إنذار خطي','خصم ٣ أيام','خصم ٥ أيام من الراتب الإجمالي'], c:3, f:'✅ التلاعب في إثبات الحضور جريمة مالية خطيرة؛ الجزاء في المرة الأولى هو خصم ٥ أيام، وفي المرات التالية يُحال لإدارة رأس المال البشري.'},
+  {q:'وفق الميثاق، ما الذي يُمنع نشره على وسائل التواصل الاجتماعي؟', o:['إنجازات المدرسة الرسمية','صور الطالبات دون موافقة مسبقة من أولياء الأمور','نتائج المسابقات بإذن الإدارة','الأنشطة المدرسية الرسمية'], c:1, f:'✅ الميثاق صريح: يُمنع نشر أي صورة للطالبات أو أولياء الأمور دون موافقة مسبقة من جميع الأطراف ذات الصلة.'},
+  {q:'ما أثر عدم تحديث منصة ألف أسبوعياً على الطالبات؟', o:['لا أثر إذا كان التدريس الصفي جيداً','يُعيق التعلم الذاتي ومتابعة أولياء الأمور ويُخالف سياسة الوزارة','يؤثر فقط على تقييم المعلمة','مشكلة إدارية بسيطة'], c:1, f:'✅ بوابة التعلم الذكي ومنصة ألف هما أدوات التعلم الرسمية. عدم تحديثهما يُعيق الطالبات ويُخالف التزامات الميثاق الرقمية.'},
+  {q:'وفق الميثاق، ما المبادئ الأساسية التي يلتزم بها جميع العاملين؟', o:['الصدق والإخلاص والأمانة والنزاهة والعدالة والرحمة والاحترام','الحضور والتدريس والتقييم فقط','الالتزام بالزي الرسمي والانضباط','الأمانة الأكاديمية وحماية الطالبات فقط'], c:0, f:'✅ الميثاق يُحدد ٥ قيم أساسية: الصدق والإخلاص، الأمانة والنزاهة، العدالة والمساواة، الرحمة والتسامح، والاحترام.'},
+  {q:'ما الإجراء الواجب اتخاذه عند وجود تضارب في المصالح (قريب حتى الدرجة الرابعة من الطلبة)؟', o:['الاستمرار في العمل بحيادية تامة','الإفصاح الرسمي وعدم المشاركة في أي قرار يؤثر على هذا الطالب','طلب نقل الطالب لمدرسة أخرى','تجاهل الأمر إذا كان الموظف واثقاً من حياديته'], c:1, f:'✅ الميثاق يُلزم بالإفصاح الرسمي وعدم المشاركة في القرارات المتعلقة بهم. الحياد الشخصي غير كافٍ؛ الإجراء الرسمي ضروري.'},
+  {q:'وفق الميثاق، هل يجوز للمعلمة قبول هدايا من الطالبات أو ذويهن؟', o:['يجوز في المناسبات والأعياد','يجوز إذا كانت الهدية رمزية','لا يجوز قبول الهدايا من الطالبات أو ذويهن داخل الحرم المدرسي أو خارجه','يجوز بموافقة الإدارة'], c:2, f:'✅ الميثاق صريح تماماً: يُمنع قبول الهدايا من الطالبات أو ذويهم داخل المدرسة أو خارجها، دون أي استثناء.'},
+  {q:'ما التزام المعلمة عند مناقشة مواضيع حساسة في الفصل؟', o:['إبداء رأيها الشخصي بحرية أكاديمية','إبقاء النقاشات ضمن نطاق المادة الدراسية المعتمدة فقط','الاستجابة لاهتمامات الطالبات بمرونة','تجنّب المواضيع الحساسة كلياً'], c:1, f:'✅ الميثاق يُلزم بإبقاء المناقشات ضمن نطاق المادة. مناقشة مواضيع سياسية أو دينية خارج المنهج المعتمد قد تُعرّض للمساءلة.'},
+  {q:'ما أثر النوم أثناء العمل وفق نظام المخالفات؟', o:['لفت نظر خطي فقط','إنذار خطي','خصم يومين من الراتب مع إمكانية الإحالة للمستوى الأعلى','خصم يوم من الراتب'], c:2, f:'✅ النوم أثناء العمل يُعدّ مخالفة جسيمة؛ الجزاء خصم يومين من الراتب في المرة الأولى، وقد يُحال الأمر لإدارة رأس المال البشري في المرات التالية.'},
+  {q:'ما المقصود بـ"المسؤولية الاجتماعية" في الميثاق تجاه المجتمع الإماراتي؟', o:['المشاركة في الأنشطة الاجتماعية للمدرسة','التقيد بالقيم والأعراف الإماراتية وتعزيزها في نفوس الطالبات','الاهتمام بالبيئة المدرسية فقط','توعية أولياء الأمور بقوانين الدولة'], c:1, f:'✅ الميثاق يُلزم بالتقيد بقيم المجتمع الإماراتي وتعزيزها في نفوس الطالبات وتوجيههن نحو الإحساس بالمسؤولية تجاه مجتمعهن.'},
+  {q:'ما الإجراء الصحيح عند التغيب لأكثر من ٣ أيام وأقل من ١٠ للمرة الثانية؟', o:['خصم ٣ أيام + أيام الانقطاع','خصم ٤ أيام + أيام الانقطاع','خصم ٥ أيام + أيام الانقطاع','إنذار خطي فقط'], c:1, f:'✅ وفق جدول المخالفات: الانقطاع أكثر من ٣ أيام – المرة الأولى: ٣ أيام خصم، المرة الثانية: ٤ أيام خصم، الثالثة: ٥ أيام.'},
+  {q:'ما أولوية الميثاق في حماية الطالبات ذوات الاحتياجات الخاصة؟', o:['إعفاؤهن من بعض المتطلبات','اتخاذ الإجراءات اللازمة لحماية سلامتهن وضمان تكافؤ الفرص','تخصيص معلمة منفردة لكل حالة','إحالتهن لجهات متخصصة خارج المدرسة'], c:1, f:'✅ الميثاق يُلزم باتخاذ الترتيبات اللازمة لحماية سلامة جميع الطلبة بمن فيهم ذوو الاحتياجات الخاصة وضمان تكافؤ الفرص التعليمية لهم.'},
+  {q:'ما شرط جواز تقديم الدروس الخصوصية لموظفي التعليم؟', o:['يُباح دون قيود','يُمنع منعاً باتاً','يُباح بعد استيفاء الشروط الواردة في الميثاق والأنظمة ذات الصلة','يُباح خارج ساعات الدوام'], c:2, f:'✅ الميثاق لا يُجيز الدروس الخصوصية من قِبل العاملين في التعليم إلا بعد استيفاء الشروط المحددة في الأنظمة ذات الصلة.'},
+  {q:'ما التزام المعلمة عند الاشتباه بأي شكل من أشكال الإساءة لطالبة؟', o:['مناقشة الأمر مع الطالبة فقط','إبلاغ ولي الأمر مباشرة','الإبلاغ الفوري لوحدة حماية الطفل عبر الإجراءات الرسمية','الانتظار للتحقق من الأمر'], c:2, f:'✅ الميثاق يُلزم بالإبلاغ الفوري لوحدة حماية الطفل في الوزارة أو الجهات التعليمية المعنية وفق قانون حقوق الطفل "وديمة".'},
+  {q:'ما الأثر على الرخصة المهنية عند انتهاك الميثاق؟', o:['لا أثر على الرخصة المهنية','تحذير مهني مسجّل فقط','تعليق أو سحب الرخصة المهنية دون تعويض','غرامة مالية فقط'], c:2, f:'✅ الميثاق صريح: لإدارة التراخيص المهنية في الوزارة صلاحية تعليق أو سحب الرخصة المهنية عند عدم الالتزام بالميثاق دون تعويض.'},
+  {q:'ما الالتزام الرقمي تجاه بوابة التعلم الذكي وفق سياسة الوزارة؟', o:['رفع نتائج الاختبارات النهائية فقط','توظيف المنصات الرقمية المعتمدة وفق سياسة الوزارة بما لا يؤثر سلباً على المدرسة','استخدامها في التواصل مع أولياء الأمور فقط','يكفي توظيفها مرة شهرياً'], c:1, f:'✅ سياسة الوزارة تُلزم بتوظيف المنصات الرقمية المعتمدة (بوابة التعلم الذكي وألف) بطريقة إيجابية وفق المبادئ التوجيهية الوطنية.'},
+  {q:'ما الموقف الصحيح من تسريب الشائعات عبر مجموعات الواتساب المدرسية؟', o:['يُباح إذا كان الأمر بين الزملاء فقط','يُباح إذا كانت المعلومات صحيحة','يُمنع بالكامل وقد يُعرّض صاحبه للمساءلة التأديبية','يُباح خارج أوقات الدوام'], c:2, f:'✅ الميثاق يحظر نشر الشائعات أو الأخبار السلبية أو التعليقات غير اللائقة عبر أي وسيلة تواصل بما فيها التواصل الإلكتروني بين الزملاء.'},
+  {q:'ما مبدأ "الرحمة والتسامح" كما يُعرّفه الميثاق؟', o:['إعفاء الطالبات المقصّرات من العقوبات','إظهار الرأفة والتفهم لأفكار ومشاعر الطلبة والتعامل بمراعاة ظروفهم','التساهل في المتطلبات الأكاديمية','منح فرص إضافية لجميع الطالبات'], c:1, f:'✅ الميثاق يُعرّف الرحمة بأنها التفهم لأفكار ومشاعر الطلبة من وجهة نظرهم، والتعامل معهم بمعرفة بظروفهم — وهذا يُعزز الانتماء ويرفع التحصيل.'},
+  {q:'ما مدى إلزامية الميثاق للعاملين في مؤسسات التعليم العام؟', o:['إرشادي وليس إلزامياً','إلزامي للمعلمين دون الإداريين','إلزامي لجميع العاملين في مؤسسات التعليم العام دون استثناء','اختياري للعاملين الجدد'], c:2, f:'✅ الميثاق صريح: "تعتبر القواعد الواردة بهذا الميثاق قواعد ملزمة على كافة العاملين في مؤسسات التعليم العام الالتزام بها دون أي استثناء."'},
+];
+
+/* ══════════════════════════ NAVIGATION ══════════════════════════ */
+const sections = ['home','charter','violations','quiz','pledge'];
+const completed = new Set();
+
+function nav(s){
+  document.getElementById('homePage').style.display = s==='home' ? '' : 'none';
+  sections.slice(1).forEach(n=>{
+    const el = document.getElementById(n+'Page');
+    if(el) el.classList.toggle('on', n===s);
+  });
+  document.querySelectorAll('.tbtn').forEach((b,i)=>{
+    b.classList.toggle('on', sections[i]===s);
+  });
+  if(s!=='home') { completed.add(s); updateProg(); }
+  if(s==='pledge'){
+    const d=new Date();
+    document.getElementById('pDate').textContent = d.toLocaleDateString('ar-AE',{year:'numeric',month:'long',day:'numeric'});
+  }
+  window.scrollTo(0,0);
+}
+function updateProg(){
+  document.getElementById('pf').style.width = Math.round(completed.size/4*100)+'%';
+}
+
+/* ══════════════════════════ CHARTER CARDS ══════════════════════════ */
+function buildCharter(){
+  const g = document.getElementById('charterGrid');
+  CHARTERS.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='cc'; d.style.animationDelay=(i*.07)+'s';
+    d.innerHTML=`
+      <div class="cc-head">
+        <div class="cc-ico" style="background:${c.bg};color:${c.col}">${c.ico}</div>
+        <div><div class="cc-title">${c.title}</div></div>
+      </div>
+      <div class="cc-body"><div class="cc-desc">${c.desc}</div></div>
+      <div class="cc-foot">
+        <span class="kpi-tag" style="background:${c.bg};color:${c.col}">${c.kpi}</span>
+        <div class="imp-row">
+          <span class="imp-lbl">أهمية</span>
+          <div class="imp-bar"><div class="imp-fill" style="width:${c.imp}%;background:${c.col}"></div></div>
+          <span class="imp-lbl" style="color:${c.col};font-weight:700">${c.imp}٪</span>
+        </div>
+      </div>`;
+    d.onclick=()=>openModal(c);
+    g.appendChild(d);
+  });
+}
+
+/* ══════════════════════════ VIOLATIONS CARDS ══════════════════════════ */
+function buildViolations(){
+  const g=document.getElementById('violationsGrid');
+  VIOLATIONS.forEach((v,i)=>{
+    const d=document.createElement('div');
+    d.className='vcard'; d.style.animationDelay=(i*.07)+'s';
+    let rows=v.rows.map(r=>{
+      const cls = r[2]==='r'?'r':r[2]==='o'?'o':'y';
+      const bgMap={r:'var(--redl)',o:'var(--orangel)',y:'var(--goldf)'};
+      const cMap={r:'var(--red)',o:'var(--orange)',y:'#9A7010'};
+      return `<div class="vpen-row">
+        <span class="vpen-attempt">${r[0]}</span>
+        <span class="vpen-badge" style="background:${bgMap[cls]};color:${cMap[cls]}">${r[1]}</span>
+      </div>`;
+    }).join('');
+    d.innerHTML=`
+      <div class="vcard-h"><span class="vcard-ico">${v.ico}</span><span class="vcard-title">${v.t}</span></div>
+      <div class="vcard-body">${rows}</div>`;
+    g.appendChild(d);
+  });
+}
+
+/* ══════════════════════════ MODAL ══════════════════════════ */
+function openModal(c){
+  document.getElementById('mIco').textContent=c.ico;
+  document.getElementById('mIco').style.background=c.bg;
+  document.getElementById('mTit').textContent=c.title;
+  document.getElementById('mSub').textContent=c.desc;
+
+  // Scenarios
+  let sc='';
+  c.scenarios.forEach((s,si)=>{
+    sc+=`<div class="sc-box"><h4>🎬 ${s.title}</h4><p class="sc-txt">${s.txt}</p></div>
+         <div class="law-box"><strong>📋 نص الميثاق:</strong> ${s.law.replace('📋 وفق الميثاق: ','')}</div>
+         <p style="font-weight:700;color:var(--navy);font-size:.9rem;margin-bottom:9px">💬 ${s.q}</p>
+         <div class="cg2" id="sc${c.id}${si}">
+           ${s.cho.map((ch,ci)=>`<button class="cho" onclick="pick('${c.id}',${si},${ci},${s.correct},'${esc(s.fb)}')">${ch}</button>`).join('')}
+         </div>
+         <div class="fbox" id="fb${c.id}${si}"></div><br/>`;
+  });
+  document.getElementById('mtp-sc').innerHTML=sc;
+
+  // KPI
+  let kp='';
+  c.kpis.forEach(k=>{ kp+=`<div class="kcard"><div class="kcard-t">📊 ${k.t}</div><div class="kcard-b">${k.b}</div><span class="kmet">${k.m}</span></div>`; });
+  document.getElementById('mtp-kpi').innerHTML=kp;
+
+  // Cases
+  let cs='';
+  c.cases.forEach((ca,ci)=>{
+    cs+=`<div class="csc">
+      <div class="csc-h" onclick="toggleCase(this)">
+        <span class="ctag" style="background:${ca.tagC[1]};color:${ca.tagC[0]}">${ca.tag}</span>
+        <span class="ctitle">${ca.t}</span>
+        <span class="carr">▼</span>
+      </div>
+      <div class="csc-b">
+        <p class="ctxt">${ca.txt}</p>
+        <div class="cout ${ca.ot}">📌 ${ca.out}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('mtp-cs').innerHTML=cs;
+
+  // Reset tabs
+  document.querySelectorAll('.mtab').forEach((t,i)=>t.classList.toggle('on',i===0));
+  document.querySelectorAll('.mtp').forEach((t,i)=>t.classList.toggle('on',i===0));
+  document.getElementById('mover').classList.add('on');
+}
+function pick(id,si,ci,cor,fb){
+  const g=document.getElementById(`sc${id}${si}`);
+  g.querySelectorAll('.cho').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===cor) b.classList.add('ok');
+    else if(i===ci&&ci!==cor) b.classList.add('no');
+  });
+  const f=document.getElementById(`fb${id}${si}`);
+  f.textContent=fb; f.className='fbox on '+(ci===cor?'ok':'no');
+}
+function mTab(t){
+  const map={'sc':0,'kpi':1,'cs':2};
+  document.querySelectorAll('.mtab').forEach((b,i)=>b.classList.toggle('on',i===map[t]));
+  document.querySelectorAll('.mtp').forEach((p,i)=>p.classList.toggle('on',i===map[t]));
+}
+function toggleCase(h){
+  h.nextElementSibling.classList.toggle('on');
+  h.querySelector('.carr').classList.toggle('on');
+}
+function closeMod(e){
+  if(!e||e.target===document.getElementById('mover')) document.getElementById('mover').classList.remove('on');
+}
+function esc(s){return s.replace(/'/g,'&#39;');}
+
+/* ══════════════════════════ QUIZ ══════════════════════════ */
+let qScore=0, qAns=0;
+function buildQuiz(){
+  qScore=0; qAns=0;
+  const w=document.getElementById('quizWrap');
+  document.getElementById('scoreCard').style.display='none';
+  w.style.display=''; w.innerHTML='';
+  QUIZ.forEach((q,qi)=>{
+    const d=document.createElement('div');
+    d.className='qcard'; d.style.animationDelay=(qi*.04)+'s';
+    d.innerHTML=`<div class="qq">السؤال ${qi+1} / ${QUIZ.length}: ${q.q}</div>
+      <div class="qopts" id="qo${qi}">${q.o.map((o,oi)=>`<button class="qo" onclick="ans(${qi},${oi},${q.c},'${esc(q.f)}')">${o}</button>`).join('')}</div>
+      <div class="qfb" id="qf${qi}"></div>`;
+    w.appendChild(d);
+  });
+}
+function ans(qi,ci,cor,fb){
+  document.querySelectorAll(`#qo${qi} .qo`).forEach((b,i)=>{
+    b.classList.add('dis');
+    if(i===cor) b.classList.add('ok');
+    else if(i===ci&&ci!==cor) b.classList.add('no');
+  });
+  const f=document.getElementById('qf'+qi);
+  f.textContent=fb; f.className='qfb on '+(ci===cor?'ok no':'no');
+  f.className='qfb on '+(ci===cor?'ok':'no');
+  if(ci===cor) qScore++;
+  if(++qAns===QUIZ.length) setTimeout(showScore,500);
+}
+function showScore(){
+  document.getElementById('quizWrap').style.display='none';
+  const sc=document.getElementById('scoreCard');
+  sc.style.display='block';
+  document.getElementById('sNum').textContent=qScore+' / '+QUIZ.length;
+  const p=Math.round(qScore/QUIZ.length*100);
+  document.getElementById('sFb').textContent = p>=90?'🏆 ممتاز! أنتِ نموذج الالتزام المهني في مدرسة الظيت.':p>=75?'🌟 جيد جداً! مراجعة البنود التي أخطأتِ فيها ستُوصلك للقمة.':p>=60?'💡 جيد! استعيني بالحالات الدراسية للتعمق أكثر.':'📚 راجعي بنود الميثاق بعمق وعودي للحالات الدراسية.';
+}
+
+function printPledge(){
+  if(!document.getElementById('c1').checked||!document.getElementById('c2').checked||!document.getElementById('c3').checked||!document.getElementById('c4').checked){
+    alert('يرجى تفعيل جميع خانات الإقرار أولاً');return;
+  }
+  window.print();
+}
+
+/* ══════════════════════════ INIT ══════════════════════════ */
+buildCharter();
+buildViolations();
+buildQuiz();
+</script>
+</body>
+</html>
